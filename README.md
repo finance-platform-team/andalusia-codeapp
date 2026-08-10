@@ -11,17 +11,65 @@ generated Power Platform code.
 - React Router
 - Dataverse (via generated models/services)
 
-## Getting started
+---
+
+## How to use this scaffold
+
+Each developer takes their **own isolated copy** of this scaffold and works on a
+single module independently. Copies do not share a codebase — there is no shared
+`main`, no merging between developers.
+
+### 1. Get your copy
+Either unzip the provided `andalusia-codeapp.zip`, or clone and detach:
+```bash
+git clone <repo-url> my-module
+cd my-module
+rm -rf .git        # detach from the origin — your copy is now fully your own
+```
+
+### 2. Install dependencies
 ```bash
 npm install
+```
+
+### 3. Connect to the Power Platform environment (one-time)
+You need auth + access to the Andalusia environment before local data works:
+```bash
+pac auth create          # sign in with your Power Platform account
+pac env select --environment <environment-id>
+```
+> Ask the team lead for the correct `environment-id` if you don't have it.
+
+### 4. Initialize the code app (if not already initialized)
+```bash
+npx power-apps init
+```
+This creates `power.config.json` and the `.power/` folder locally.
+(`.power/` and `node_modules/` are git-ignored — never commit them.)
+
+### 5. Run locally
+```bash
 npm run dev
 ```
+Open the **Local Play** URL (not the plain localhost URL) in the *same browser
+profile* as your Power Platform tenant.
+
+### 6. Add your Dataverse data source
+```bash
+npx power-apps add-data-source
+```
+This generates typed models/services under `src/generated/`.
+**Never edit generated files by hand** — regenerate them via the CLI.
+
+---
 
 ## Scripts
 - `npm run dev` — start dev server
 - `npm run build` — typecheck + production build
 - `npm run typecheck` — TypeScript only
 - `npm run lint` — ESLint
+
+---
 
 ## Project layout
 ```
